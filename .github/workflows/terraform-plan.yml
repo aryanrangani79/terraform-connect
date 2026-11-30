@@ -23,7 +23,7 @@ jobs:
           terraform_version: "1.17.0"
           terraform_wrapper: false
       - name: terraform format check
-        uses: terraform fmt -check -recursive
+        run: terraform fmt -check -recursive
       - name: configure aws credentials via oidc
         uses: aws-actions/configure-aws-credentials@v6
         with: 
