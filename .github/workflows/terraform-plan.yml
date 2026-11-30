@@ -1,23 +1,41 @@
-
-name: AWS OIDC Authentication Test
-
-on:
+name: terraform ci plan only
+on: 
   workflow_dispatch:
-
 permissions:
-  contents: read
+  content: read
   id-token: write
-
-jobs:
-  test-oidc:
+concurrency:
+  group: terraform-plan
+  cancel-in-progress: false
+jobs: 
+  terraform:
+    name: terraform format, validate, plan
     runs-on: ubuntu-latest
-
+    env:
+      AWS_REGION: us-east-1
+      TF_IN_AUTOMATION: "true"
     steps:
-      - name: Configure AWS Credentials
+      - name: checkout repo
+        uses: actions/ceckout@v4
+      - name: setup terraform
+        uses: hashicorp/setup-terraform@v3
+        with: 
+          terraform_version: "1.17.0"
+          terraform_wrapper: false
+      - name: terraform format check
+        uses: terraform fmt -check -recursive
+      - name: configure aws credentials via oidc
         uses: aws-actions/configure-aws-credentials@v6
-        with:
+        with: 
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: us-east-1
-
-      - name: Verify assumed role
+          aws-region: ${{ env.AWS_REGION }}
+      - name: verify aws identity
         run: aws sts get-caller-identity
+      - name: terraform init
+        run: terraform init -input=false
+      - name: terraform validate
+        run: terraform validate
+      - name: terraform plan
+        run: terraform plan -input=false -no-color
+        
+
