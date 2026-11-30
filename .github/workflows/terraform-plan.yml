@@ -2,7 +2,7 @@ name: terraform ci plan only
 on: 
   workflow_dispatch:
 permissions:
-  content: read
+  contents: read
   id-token: write
 concurrency:
   group: terraform-plan
