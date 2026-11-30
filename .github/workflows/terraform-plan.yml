@@ -16,7 +16,7 @@ jobs:
       TF_IN_AUTOMATION: "true"
     steps:
       - name: checkout repo
-        uses: actions/ceckout@v4
+        uses: actions/checkout@v4
       - name: setup terraform
         uses: hashicorp/setup-terraform@v3
         with: 
