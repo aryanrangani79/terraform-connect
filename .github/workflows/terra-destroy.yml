@@ -1,0 +1,33 @@
+name: destroy terraform resources
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: terraform-destroy
+  cancel-in-progress: false
+jobs: 
+  terraform: 
+    name: terraform destroy
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-1
+      TF_IN_AUTOMATION: "true"
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
+      - name: setup terraform
+        uses: hashicorp/setup-terraform@v3
+        with: 
+          terraform_version: "1.17.0"
+          terraform_wrapper: false
+      - name: configure aws credentials via oidc
+        uses: aws-actions/configure-aws-credentials@v6
+        with: 
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: verify aws identity
+        run: aws sts get-caller-identity
+      - name: terraform init
+        run: terraform init -input=false
+      - name: terraform destroy
+        run: terraform destroy -auto-approve
