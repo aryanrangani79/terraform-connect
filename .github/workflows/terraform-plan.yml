@@ -36,8 +36,8 @@ jobs:
         run: terraform init -input=false
       - name: terraform validate
         run: terraform validate
-      - name: terraform plan
-        run: terraform plan -input=false -no-color -var="environment=default"
+      #- name: terraform plan
+        #run: terraform plan -input=false -no-color -var="environment=default"
       - name: Terraform Plan
         id: plan
         run: |
