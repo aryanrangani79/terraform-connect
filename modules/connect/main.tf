@@ -30,10 +30,34 @@ data "aws_connect_quick_connect" "existing_connect" {
   instance_id      = data.aws_connect_instance.existing.id
   quick_connect_id = "8a56ed57-be3b-4ff0-826e-a83e2a564f8e"
 }
-
-data "aws_connect_routing_profile" "existing_rp" {
+import {
+  to = aws_connect_security_profile.existing_rp
+  id = "92108205-d883-4683-8a57-51b64218eb72"
+}
+resource "aws_connect_routing_profile" "existing_rp" {
   instance_id = data.aws_connect_instance.existing.id
   name = "ar_Card_Routing"
+  description = "added via terraform for drift detection"
+  default_outbound_queue_id = "220bacaa-2e61-4b59-b3e6-77bc9867238b"
+  media_concurrencies {
+    channel     = "VOICE"
+    concurrency = 1
+    cross_channel_behavior {
+      behavior_type = "ROUTE_ANY_CHANNEL"
+    }
+  }
+  queue_configs {
+    channel  = "VOICE"
+    delay    = 0
+    priority = 1
+    queue_id = "220bacaa-2e61-4b59-b3e6-77bc9867238b"
+  }
+  queue_configs {
+    channel  = "VOICE"
+    delay    = 0
+    priority = 1
+    queue_id = "3574601b-cffb-41db-8775-e84288dd8e82"
+  }
 }
 # Security Profile
 
