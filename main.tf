@@ -35,7 +35,7 @@ module "amazon_connect" {
 
   routing_profile_name  = var.routing_profile_name
   security_profile_name = var.security_profile_name
-
+  
   default_outbound_queue_id = data.aws_connect_queue.fraud_queues.queue_id
   fraud_queue_id            = data.aws_connect_queue.fraud_queues.queue_id
   cards_queue_id            = data.aws_connect_queue.cards_queues.queue_id

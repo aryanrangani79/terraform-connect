@@ -31,7 +31,7 @@ data "aws_connect_quick_connect" "existing_connect" {
   quick_connect_id = "8a56ed57-be3b-4ff0-826e-a83e2a564f8e"
 }
 import {
-  to = aws_connect_security_profile.existing_rp
+  to = aws_connect_routing_profile.existing_rp
   id = "92108205-d883-4683-8a57-51b64218eb72"
 }
 resource "aws_connect_routing_profile" "existing_rp" {
