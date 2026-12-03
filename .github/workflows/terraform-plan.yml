@@ -36,18 +36,10 @@ jobs:
         run: terraform init -input=false
       - name: terraform validate
         run: terraform validate
-      #- name: terraform plan
-        #run: terraform plan -input=false -no-color -var="environment=default"
       - name: Terraform Plan
-        id: plan
+        env:
+          TF_VAR_environment: default
         run: |
-          set +e
-          terraform plan -detailed-exitcode -input=false -out=tfplan
-          EXIT_CODE=$?
-          set -e
-          echo "exit_code=$EXIT_CODE" >> $GITHUB_OUTPUT
-          if [ $EXIT_CODE -eq 2 ]; then
-            echo "Changes detected"
-          elif [ $EXIT_CODE -eq 1 ]; then
-            echo "Terraform error occurred"
-          fi     
+          terraform plan \
+            -input=false \
+            -no-color

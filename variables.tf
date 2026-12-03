@@ -139,7 +139,7 @@ variable "environment" {
   type        = string
 
   validation {
-    condition     = contains(["dev", "qa"], var.environment)
+    condition     = contains(["default", "dev", "qa"], var.environment)
     error_message = "Environment must be dev or qa."
   }
 }
