@@ -31,6 +31,10 @@ data "aws_connect_quick_connect" "existing_connect" {
   quick_connect_id = "8a56ed57-be3b-4ff0-826e-a83e2a564f8e"
 }
 
+data "aws_connect_routing_profile" "existing_rp" {
+  instance_id = data.aws_connect_instance.existing.id
+  name = "ar_Card_Routing"
+}
 # Security Profile
 
 resource "aws_connect_security_profile" "new_sp_demo" {
