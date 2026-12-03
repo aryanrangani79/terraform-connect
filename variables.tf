@@ -134,3 +134,12 @@ variable "api_secret" {
   type = string
   sensitive = true
 }
+variable "environment" {
+  description = "Deployment environment"
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "qa"], var.environment)
+    error_message = "Environment must be dev or qa."
+  }
+}

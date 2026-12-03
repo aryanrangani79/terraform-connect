@@ -98,7 +98,7 @@ resource "aws_cloudformation_stack" "lex_connect_integration" {
   parameters = {
     BotId = aws_lexv2models_bot.bank_bot.id
     BotVersion = aws_lexv2models_bot_version.bank_bot_version.bot_version
-    InstanceArn = data.aws_connect_instance.exisitng.arn
+    InstanceArn = data.aws_connect_instance.existing.arn
   }
   template_body = jsonencode({
     AWSTemplateFormatVersion = "2010-09-09"
