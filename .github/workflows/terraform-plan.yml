@@ -39,6 +39,7 @@ jobs:
       - name: Terraform Plan
         env:
           TF_VAR_environment: default
+          TF_VAR_user_password: ${{ secrets.CONNECT_USER_PASSWORD }}
         run: |
           terraform plan \
             -input=false \
