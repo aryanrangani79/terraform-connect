@@ -32,7 +32,7 @@ data "aws_connect_quick_connect" "existing_connect" {
 }
 import {
   to = aws_connect_routing_profile.existing_rp
-  id = "92108205-d883-4683-8a57-51b64218eb72"
+  id = "10cbce69-375a-4650-b14c-9b53be745e5a:92108205-d883-4683-8a57-51b64218eb72"
 }
 resource "aws_connect_routing_profile" "existing_rp" {
   instance_id = data.aws_connect_instance.existing.id
