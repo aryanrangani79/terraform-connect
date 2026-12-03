@@ -37,6 +37,5 @@ jobs:
       - name: terraform validate
         run: terraform validate
       - name: terraform plan
-        run: terraform plan -input=false -no-color
+        run: terraform plan -input=false -no-color -var="environment=default"
         
-
