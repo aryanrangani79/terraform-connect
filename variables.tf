@@ -30,7 +30,7 @@ variable "security_profile_name" {
 
 variable "contact_flow_id" {
   type    = string
-  default = "416ae9d3-f6dd-4e00-bd62-8c4c3a49e79c"
+  default = "a2f384c0-a238-4df0-940e-bb746ac909a4"
 }
 
 variable "quick_connect_name" {
@@ -38,22 +38,13 @@ variable "quick_connect_name" {
   default = "ar_demo_connect_bank"
 }
 
-variable "database_password" {
-  type      = string
-  sensitive = true
-}
-
-variable "api_secret" {
-  type      = string
-  sensitive = true
-}
-
 variable "environment" {
   description = "Deployment environment"
   type        = string
+  default     = "dev"
 
   validation {
     condition     = contains(["default", "dev", "qa"], var.environment)
-    error_message = "Environment must be dev or qa."
+    error_message = "Environment must be default, dev or qa."
   }
 }
