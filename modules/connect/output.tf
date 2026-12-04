@@ -1,4 +1,3 @@
-
 output "connect_instance_id" {
   value = data.aws_connect_instance.existing.id
 }
@@ -19,19 +18,6 @@ output "quick_connect_id" {
   value = aws_connect_quick_connect.demo_quick.id
 }
 
-output "cards_queue_id" {
-  value = data.aws_connect_queue.cards_queues.id
-}
-
-output "fraud_queue_id" {
-  value = data.aws_connect_queue.fraud_queues.id
-}
-
-
-output "cards_queue_arn" {
-  value = data.aws_connect_queue.cards_queues.arn
-}
-
-output "fraud_queue_arn" {
-  value = data.aws_connect_queue.fraud_queues.arn
+output "cards_routing_profile_id" {
+  value = data.aws_connect_routing_profile.cards_routing.routing_profile_id
 }

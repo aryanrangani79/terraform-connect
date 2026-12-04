@@ -1,66 +1,19 @@
-
-# Existing Amazon Connect Instance
-
+# Existing Amazon Connect instance (read-only)
 data "aws_connect_instance" "existing" {
   instance_id = var.instance_id
 }
 
-# Existing User
 
-data "aws_connect_user" "existing_user" {
+
+
+
+# Existing bank routing profile (read-only; used by bankagent1)
+data "aws_connect_routing_profile" "cards_routing" {
   instance_id = data.aws_connect_instance.existing.id
-  user_id     = "d9d26db8-1167-419a-8e09-65aed2e8da2e"
+  name        = "ar_Card_Routing"
 }
 
-# Existing Queues
-
-data "aws_connect_queue" "cards_queues" {
-  instance_id = data.aws_connect_instance.existing.id
-  name        = "ar_Cards_Queue"
-}
-
-data "aws_connect_queue" "fraud_queues" {
-  instance_id = data.aws_connect_instance.existing.id
-  name        = "ar_Fraud_Queue"
-}
-
-# Existing Quick Connect
-
-data "aws_connect_quick_connect" "existing_connect" {
-  instance_id      = data.aws_connect_instance.existing.id
-  quick_connect_id = "8a56ed57-be3b-4ff0-826e-a83e2a564f8e"
-}
-import {
-  to = aws_connect_routing_profile.existing_rp
-  id = "10cbce69-375a-4650-b14c-9b53be745e5a:92108205-d883-4683-8a57-51b64218eb72"
-}
-resource "aws_connect_routing_profile" "existing_rp" {
-  instance_id               = data.aws_connect_instance.existing.id
-  name                      = "ar_Card_Routing"
-  description               = "added via terraform for drift detection"
-  default_outbound_queue_id = "220bacaa-2e61-4b59-b3e6-77bc9867238b"
-  media_concurrencies {
-    channel     = "VOICE"
-    concurrency = 1
-    cross_channel_behavior {
-      behavior_type = "ROUTE_ANY_CHANNEL"
-    }
-  }
-  queue_configs {
-    channel  = "VOICE"
-    delay    = 0
-    priority = 1
-    queue_id = "220bacaa-2e61-4b59-b3e6-77bc9867238b"
-  }
-  queue_configs {
-    channel  = "VOICE"
-    delay    = 0
-    priority = 1
-    queue_id = "3574601b-cffb-41db-8775-e84288dd8e82"
-  }
-}
 # Security Profile
-
 resource "aws_connect_security_profile" "new_sp_demo" {
   instance_id = data.aws_connect_instance.existing.id
 
@@ -75,7 +28,6 @@ resource "aws_connect_security_profile" "new_sp_demo" {
 }
 
 # Routing Profile
-
 resource "aws_connect_routing_profile" "new_routing" {
   instance_id = data.aws_connect_instance.existing.id
 
@@ -102,7 +54,6 @@ resource "aws_connect_routing_profile" "new_routing" {
 }
 
 # Connect User
-
 resource "aws_connect_user" "demo_user" {
   instance_id = data.aws_connect_instance.existing.id
 
@@ -126,8 +77,7 @@ resource "aws_connect_user" "demo_user" {
   }
 }
 
-# Quick Connect
-
+# Quick Connect (Fraud queue + Fraud transfer flow)
 resource "aws_connect_quick_connect" "demo_quick" {
   instance_id = data.aws_connect_instance.existing.id
 

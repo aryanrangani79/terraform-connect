@@ -14,9 +14,7 @@ module "amazon_connect" {
 
   default_outbound_queue_id = data.aws_connect_queue.fraud_queues.queue_id
   fraud_queue_id            = data.aws_connect_queue.fraud_queues.queue_id
-  cards_queue_id            = data.aws_connect_queue.cards_queues.queue_id
-
-  contact_flow_id = var.contact_flow_id
+  contact_flow_id           = var.contact_flow_id
 
   quick_connect_name = var.quick_connect_name
 }

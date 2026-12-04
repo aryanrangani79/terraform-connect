@@ -36,9 +36,6 @@ variable "fraud_queue_id" {
   type = string
 }
 
-variable "cards_queue_id" {
-  type = string
-}
 
 variable "contact_flow_id" {
   type = string
