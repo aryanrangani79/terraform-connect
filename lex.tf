@@ -90,9 +90,6 @@ resource "aws_lexv2models_bot_version" "bank_bot_version" {
     aws_lexv2models_intent.fraud_support
   ]
 }
-data "aws_connect_instance" "exisitng" {
-  instance_id = "10cbce69-375a-4650-b14c-9b53be745e5a"
-}
 resource "aws_cloudformation_stack" "lex_connect_integration" {
   name = "ar_bank_lex_connect_integration"
   parameters = {

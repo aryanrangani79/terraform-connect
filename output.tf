@@ -21,7 +21,7 @@ output "lex_connect_association_id" {
   value = aws_cloudformation_stack.lex_connect_integration.outputs["ConnectAssociationId"]
 }
 output "connect_monitor_instance_id" {
-  value = data.aws_connect_instance.monitor.id
+  value = data.aws_connect_instance.existing.id
 }
 output "ctr_archive_bucket_name" {
   value = aws_s3_bucket.ctr_archive.bucket

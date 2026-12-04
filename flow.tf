@@ -1,5 +1,5 @@
 resource "aws_connect_contact_flow" "demo_with_tf" {
-  instance_id = "10cbce69-375a-4650-b14c-9b53be745e5a"
+  instance_id = data.aws_connect_instance.existing.id
   name        = "ar_demo_tf"
   description = "for demo only with terraform"
   type        = "CONTACT_FLOW"
