@@ -1,25 +1,8 @@
-# IAM role assumed by AWS Lambda
-resource "aws_iam_role" "lambda_role" {
-  name = "ar_connect_lambda_role"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Principal = {
-          Service = "lambda.amazonaws.com"
-        }
-        Action = "sts:AssumeRole"
-      }
-    ]
-  })
-}
 
 # Terraform-managed Lambda function
 resource "aws_lambda_function" "connect_lambda" {
   function_name = local.connect_lambda_name
-  role          = aws_iam_role.lambda_role.arn
+  role          = aws_iam_role.connect_lambda.arn
 
   runtime = "python3.15"
   handler = "lambda_function.lambda_handler"
@@ -31,7 +14,7 @@ resource "aws_lambda_function" "connect_lambda" {
   memory_size = 128
 
   depends_on = [
-    aws_iam_role_policy.lambda_logging,
+    aws_iam_role_policy.connect_lambda_logging,
     aws_cloudwatch_log_group.connect_lambda
   ]
 }
@@ -58,7 +41,7 @@ resource "aws_connect_lambda_function_association" "connect_lambda_association" 
 # Customer lookup Lambda
 resource "aws_lambda_function" "customer_lookup" {
   function_name = local.customer_lookup_lambda_name
-  role          = aws_iam_role.lambda_role.arn
+  role          = aws_iam_role.customer_lookup.arn
 
   runtime = "python3.15"
   handler = "lambda_function.lambda_handler"
@@ -70,7 +53,7 @@ resource "aws_lambda_function" "customer_lookup" {
   memory_size = 128
 
   depends_on = [
-    aws_iam_role_policy.lambda_logging,
+    aws_iam_role_policy.customer_lookup_logging,
     aws_cloudwatch_log_group.customer_lookup
   ]
 }

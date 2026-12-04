@@ -4,7 +4,7 @@ resource "aws_secretsmanager_secret" "bank_app_secret" {
 }
 resource "aws_iam_role_policy" "lambda_read_bank_secret" {
   name = "ar_lambda_read_bank_secret_policy"
-  role = aws_iam_role.lambda_role.id
+  role = aws_iam_role.customer_lookup.id
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
