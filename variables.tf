@@ -127,11 +127,11 @@ variable "quick_connect_name" {
   default = "ar_demo_connect_bank"
 }
 variable "database_password" {
-  type = string
+  type      = string
   sensitive = true
 }
 variable "api_secret" {
-  type = string
+  type      = string
   sensitive = true
 }
 variable "environment" {

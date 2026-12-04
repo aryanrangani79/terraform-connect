@@ -35,9 +35,9 @@ import {
   id = "10cbce69-375a-4650-b14c-9b53be745e5a:92108205-d883-4683-8a57-51b64218eb72"
 }
 resource "aws_connect_routing_profile" "existing_rp" {
-  instance_id = data.aws_connect_instance.existing.id
-  name = "ar_Card_Routing"
-  description = "added via terraform for drift detection"
+  instance_id               = data.aws_connect_instance.existing.id
+  name                      = "ar_Card_Routing"
+  description               = "added via terraform for drift detection"
   default_outbound_queue_id = "220bacaa-2e61-4b59-b3e6-77bc9867238b"
   media_concurrencies {
     channel     = "VOICE"

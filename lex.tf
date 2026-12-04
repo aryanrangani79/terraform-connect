@@ -1,6 +1,6 @@
 resource "aws_iam_role" "lex_role" {
   name = "ar_connect_lex_role"
-    assume_role_policy = jsonencode({
+  assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
@@ -34,70 +34,70 @@ resource "aws_iam_role_policy" "lex_polly_policy" {
 #     policy_arn = "arn:aws:iam::aws:policy/AmazonLexFullAccess"
 # }
 resource "aws_lexv2models_bot" "bank_bot" {
-    name = "ar_bank_lex_bot"
-    idle_session_ttl_in_seconds = 300
-    role_arn = aws_iam_role.lex_role.arn
-    type = "Bot"
-    data_privacy  {
-        child_directed = false
-    }
+  name                        = "ar_bank_lex_bot"
+  idle_session_ttl_in_seconds = 300
+  role_arn                    = aws_iam_role.lex_role.arn
+  type                        = "Bot"
+  data_privacy {
+    child_directed = false
+  }
 }
 resource "aws_lexv2models_bot_locale" "english" {
-    bot_id = aws_lexv2models_bot.bank_bot.id
-    bot_version = "DRAFT"
-    locale_id = "en_US"
-    n_lu_intent_confidence_threshold = 0.40
+  bot_id                           = aws_lexv2models_bot.bank_bot.id
+  bot_version                      = "DRAFT"
+  locale_id                        = "en_US"
+  n_lu_intent_confidence_threshold = 0.40
 }
 resource "aws_lexv2models_intent" "cards_support" {
-    bot_id = aws_lexv2models_bot.bank_bot.id
-    bot_version = aws_lexv2models_bot_locale.english.bot_version
-    locale_id = aws_lexv2models_bot_locale.english.locale_id
-    name = "CardsSupport"
-    sample_utterance {
-        utterance = "I need help with my card"
-    }
-    sample_utterance {
-        utterance = "Help me with my debit card"
-    }
-    sample_utterance {
-        utterance = "My credit card is not working"
-    }
+  bot_id      = aws_lexv2models_bot.bank_bot.id
+  bot_version = aws_lexv2models_bot_locale.english.bot_version
+  locale_id   = aws_lexv2models_bot_locale.english.locale_id
+  name        = "CardsSupport"
+  sample_utterance {
+    utterance = "I need help with my card"
+  }
+  sample_utterance {
+    utterance = "Help me with my debit card"
+  }
+  sample_utterance {
+    utterance = "My credit card is not working"
+  }
 }
 resource "aws_lexv2models_intent" "fraud_support" {
-    bot_id = aws_lexv2models_bot.bank_bot.id
-    bot_version = aws_lexv2models_bot_locale.english.bot_version
-    locale_id = aws_lexv2models_bot_locale.english.locale_id
-    name = "FraudSupport"
-    sample_utterance {
-        utterance = "I want to report fraud"
-    }
-    sample_utterance {
-        utterance = "Someone used my card"
-    }
-    sample_utterance {
-        utterance = "I see an unauthorized transaction"
-    }
+  bot_id      = aws_lexv2models_bot.bank_bot.id
+  bot_version = aws_lexv2models_bot_locale.english.bot_version
+  locale_id   = aws_lexv2models_bot_locale.english.locale_id
+  name        = "FraudSupport"
+  sample_utterance {
+    utterance = "I want to report fraud"
+  }
+  sample_utterance {
+    utterance = "Someone used my card"
+  }
+  sample_utterance {
+    utterance = "I see an unauthorized transaction"
+  }
 }
 resource "aws_lexv2models_bot_version" "bank_bot_version" {
-    bot_id = aws_lexv2models_bot.bank_bot.id
-    locale_specification = {
-        "en_US" = {
-            source_bot_version = "DRAFT"
-        }
+  bot_id = aws_lexv2models_bot.bank_bot.id
+  locale_specification = {
+    "en_US" = {
+      source_bot_version = "DRAFT"
     }
-    depends_on = [
-        aws_lexv2models_intent.cards_support,
-        aws_lexv2models_intent.fraud_support
-    ]
+  }
+  depends_on = [
+    aws_lexv2models_intent.cards_support,
+    aws_lexv2models_intent.fraud_support
+  ]
 }
 data "aws_connect_instance" "exisitng" {
-    instance_id = "10cbce69-375a-4650-b14c-9b53be745e5a"
+  instance_id = "10cbce69-375a-4650-b14c-9b53be745e5a"
 }
 resource "aws_cloudformation_stack" "lex_connect_integration" {
   name = "ar_bank_lex_connect_integration"
   parameters = {
-    BotId = aws_lexv2models_bot.bank_bot.id
-    BotVersion = aws_lexv2models_bot_version.bank_bot_version.bot_version
+    BotId       = aws_lexv2models_bot.bank_bot.id
+    BotVersion  = aws_lexv2models_bot_version.bank_bot_version.bot_version
     InstanceArn = data.aws_connect_instance.existing.arn
   }
   template_body = jsonencode({
@@ -133,8 +133,8 @@ resource "aws_cloudformation_stack" "lex_connect_integration" {
       ConnectLexAssociation = {
         Type = "AWS::Connect::IntegrationAssociation"
         Properties = {
-          InstanceId     = { Ref = "InstanceArn" }
-          IntegrationArn = { "Fn::GetAtt" = ["BankLexAlias", "Arn"] }
+          InstanceId      = { Ref = "InstanceArn" }
+          IntegrationArn  = { "Fn::GetAtt" = ["BankLexAlias", "Arn"] }
           IntegrationType = "LEX_BOT"
         }
       }

@@ -11,8 +11,15 @@ terraform {
       version = "6.73.0"
     }
   }
+
 }
 
 provider "aws" {
   region = "us-east-1"
+  # default_tags {
+  #   tags = {
+  #     Owner = "aryan"
+  #     Project = "connect-training"
+  #   }
+  # }
 }

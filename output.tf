@@ -28,7 +28,7 @@ output "ctr_archive_bucket_name" {
 }
 output "ctr_kinesis_stream_name" {
   value = aws_kinesis_stream.ctr_stream.name
-} 
+}
 output "contact_flow_errors_alarm_name" {
   value = aws_cloudwatch_metric_alarm.contact_flow_errors.alarm_name
 }
