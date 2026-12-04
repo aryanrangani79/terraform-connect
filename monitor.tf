@@ -1,5 +1,11 @@
+locals {
+  monitored_flows = toset(["ar_practice", "ar_customer_verification_tf"])
+}
+
 resource "aws_cloudwatch_metric_alarm" "contact_flow_errors" {
-  alarm_name          = "ar_connect_contact_flow_errors"
+  for_each = local.monitored_flows
+
+  alarm_name          = "ar_connect_flow_errors_${each.key}"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   metric_name         = "ContactFlowErrors"
@@ -7,38 +13,48 @@ resource "aws_cloudwatch_metric_alarm" "contact_flow_errors" {
   period              = 300
   statistic           = "Sum"
   threshold           = 1
+  treat_missing_data  = "notBreaching"
+
   dimensions = {
-    InstanceId = data.aws_connect_instance.existing.id
+    InstanceId      = data.aws_connect_instance.existing.id
+    MetricGroup     = "ContactFlow"
+    ContactFlowName = each.key
   }
-  treat_missing_data = "notBreaching"
 }
 
 resource "aws_cloudwatch_metric_alarm" "contact_flow_fatal_errors" {
-  alarm_name          = "ar_connect_contact_flow_fatal_errors"
+  for_each = local.monitored_flows
+
+  alarm_name          = "ar_connect_flow_fatal_errors_${each.key}"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
-  metric_name         = "ContactFlowFatalError"
+  metric_name         = "ContactFlowFatalErrors"
   namespace           = "AWS/Connect"
   period              = 300
   statistic           = "Sum"
   threshold           = 1
+  treat_missing_data  = "notBreaching"
+
   dimensions = {
-    InstanceId = data.aws_connect_instance.existing.id
+    InstanceId      = data.aws_connect_instance.existing.id
+    MetricGroup     = "ContactFlow"
+    ContactFlowName = each.key
   }
-  treat_missing_data = "notBreaching"
 }
 
-resource "aws_cloudwatch_metric_alarm" "calls_abandoned" {
-  alarm_name          = "ae_connect_calls_abandoned"
+resource "aws_cloudwatch_metric_alarm" "missed_calls" {
+  alarm_name          = "ar_connect_missed_calls"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
-  metric_name         = "CallsAbandoned"
+  metric_name         = "MissedCalls"
   namespace           = "AWS/Connect"
   period              = 300
   statistic           = "Sum"
   threshold           = 1
+  treat_missing_data  = "notBreaching"
+
   dimensions = {
-    InstanceId = data.aws_connect_instance.existing.id
+    InstanceId  = data.aws_connect_instance.existing.id
+    MetricGroup = "VoiceCalls"
   }
-  treat_missing_data = "notBreaching"
 }

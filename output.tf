@@ -29,12 +29,11 @@ output "ctr_archive_bucket_name" {
 output "ctr_kinesis_stream_name" {
   value = aws_kinesis_stream.ctr_stream.name
 }
-output "contact_flow_errors_alarm_name" {
-  value = aws_cloudwatch_metric_alarm.contact_flow_errors.alarm_name
-}
-output "contact_flow_fatal_alarm_name" {
-  value = aws_cloudwatch_metric_alarm.contact_flow_fatal_errors.alarm_name
-}
-output "calls_abandoned_alarm_name" {
-  value = aws_cloudwatch_metric_alarm.calls_abandoned.alarm_name
+
+output "connect_alarm_names" {
+  value = concat(
+    [for a in aws_cloudwatch_metric_alarm.contact_flow_errors : a.alarm_name],
+    [for a in aws_cloudwatch_metric_alarm.contact_flow_fatal_errors : a.alarm_name],
+    [aws_cloudwatch_metric_alarm.missed_calls.alarm_name]
+  )
 }

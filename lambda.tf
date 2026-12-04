@@ -16,14 +16,9 @@ resource "aws_iam_role" "lambda_role" {
   })
 }
 
-# CloudWatch logging permissions
-resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
-  role       = aws_iam_role.lambda_role.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-}
 # Terraform-managed Lambda function
 resource "aws_lambda_function" "connect_lambda" {
-  function_name = "ar_connect_lambda_tf"
+  function_name = local.connect_lambda_name
   role          = aws_iam_role.lambda_role.arn
 
   runtime = "python3.15"
@@ -36,9 +31,11 @@ resource "aws_lambda_function" "connect_lambda" {
   memory_size = 128
 
   depends_on = [
-    aws_iam_role_policy_attachment.lambda_basic_execution
+    aws_iam_role_policy.lambda_logging,
+    aws_cloudwatch_log_group.connect_lambda
   ]
 }
+
 # Allow Amazon Connect to invoke the Lambda
 resource "aws_lambda_permission" "connect_invoke" {
   statement_id  = "AllowAmazonConnectInvoke"
@@ -47,6 +44,7 @@ resource "aws_lambda_permission" "connect_invoke" {
   principal     = "connect.amazonaws.com"
   source_arn    = data.aws_connect_instance.existing.arn
 }
+
 # Associate Terraform-managed Lambda with Amazon Connect
 resource "aws_connect_lambda_function_association" "connect_lambda_association" {
   instance_id  = data.aws_connect_instance.existing.id
@@ -56,9 +54,10 @@ resource "aws_connect_lambda_function_association" "connect_lambda_association" 
     aws_lambda_permission.connect_invoke
   ]
 }
+
 # Customer lookup Lambda
 resource "aws_lambda_function" "customer_lookup" {
-  function_name = "ar_customer_lookup_lambda"
+  function_name = local.customer_lookup_lambda_name
   role          = aws_iam_role.lambda_role.arn
 
   runtime = "python3.15"
@@ -71,7 +70,8 @@ resource "aws_lambda_function" "customer_lookup" {
   memory_size = 128
 
   depends_on = [
-    aws_iam_role_policy_attachment.lambda_basic_execution
+    aws_iam_role_policy.lambda_logging,
+    aws_cloudwatch_log_group.customer_lookup
   ]
 }
 
