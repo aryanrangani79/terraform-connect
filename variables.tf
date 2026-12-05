@@ -44,3 +44,9 @@ variable "enable_ctr_streaming" {
   type        = bool
   default     = false
 }
+
+variable "alarm_email" {
+  description = "Optional email for alarm notifications. Supply with TF_VAR_alarm_email; do not commit it."
+  type        = string
+  default     = ""
+}

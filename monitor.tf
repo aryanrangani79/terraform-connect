@@ -14,6 +14,7 @@ resource "aws_cloudwatch_metric_alarm" "contact_flow_errors" {
   statistic           = "Sum"
   threshold           = 1
   treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alarms.arn]
 
   dimensions = {
     InstanceId      = data.aws_connect_instance.existing.id
@@ -34,6 +35,7 @@ resource "aws_cloudwatch_metric_alarm" "contact_flow_fatal_errors" {
   statistic           = "Sum"
   threshold           = 1
   treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alarms.arn]
 
   dimensions = {
     InstanceId      = data.aws_connect_instance.existing.id
@@ -52,6 +54,7 @@ resource "aws_cloudwatch_metric_alarm" "missed_calls" {
   statistic           = "Sum"
   threshold           = 1
   treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alarms.arn]
 
   dimensions = {
     InstanceId  = data.aws_connect_instance.existing.id
