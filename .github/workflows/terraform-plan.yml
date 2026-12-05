@@ -1,46 +1,82 @@
-name: terraform ci plan only
-on: 
+name: terraform-plan-only
+
+on:
   workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to plan
+        type: choice
+        options:
+          - dev
+          - qa
+        default: dev
+
 permissions:
   contents: read
   id-token: write
+
 concurrency:
-  group: terraform-plan
+  group: terraform-plan-${{ inputs.environment }}
   cancel-in-progress: false
-jobs: 
-  terraform:
-    name: terraform format, validate, plan
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_user_password: ${{ secrets.CONNECT_USER_PASSWORD }}
+
+jobs:
+  plan:
+    name: fmt, validate, plan (${{ inputs.environment }})
     runs-on: ubuntu-latest
-    env:
-      AWS_REGION: us-east-1
-      TF_IN_AUTOMATION: "true"
-      TF_VAR_user_password: ${{ secrets.USER_PASSWORD }}
-      TF_VAR_database_password: ${{ secrets.DATABASE_PASSWORD }}
-      TF_VAR_api_secret: ${{ secrets.API_SECRET }}
     steps:
-      - name: checkout repo
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: setup terraform
+
+      - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
-        with: 
+        with:
           terraform_version: "1.17.0"
           terraform_wrapper: false
-      - name: configure aws credentials via oidc
+
+      - name: Terraform format check
+        run: terraform fmt -check -recursive
+
+      - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v6
-        with: 
+        with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-      - name: verify aws identity
+
+      - name: Verify AWS identity
         run: aws sts get-caller-identity
-      - name: terraform init
-        run: terraform init -input=false
-      - name: terraform validate
+
+      - name: Terraform init
+        run: terraform init -input=false -backend-config=environments/${{ inputs.environment }}.tfbackend
+
+      - name: Terraform validate
         run: terraform validate
-      - name: Terraform Plan
-        env:
-          TF_VAR_environment: default
-          TF_VAR_user_password: ${{ secrets.CONNECT_USER_PASSWORD }}
+
+      - name: Terraform plan
         run: |
           terraform plan \
             -input=false \
-            -no-color
+            -lock-timeout=60s \
+            -var-file=environments/${{ inputs.environment }}.tfvars \
+            -out=tfplan
+
+      - name: Render plan for review
+        run: terraform show -no-color tfplan > plan.txt
+
+      - name: Upload plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-${{ inputs.environment }}
+          path: |
+            tfplan
+            plan.txt
+          retention-days: 1
+          if-no-files-found: error
+
+  # Future, disabled: an approval-gated apply job would download this artifact
+  # and run "terraform apply tfplan" behind a protected GitHub environment.
+  # It is intentionally not defined here. This project is plan-only.
