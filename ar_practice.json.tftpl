@@ -126,7 +126,7 @@
           }
         },
         "Hours": {
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/operating-hours/32686de7-1777-47ab-ac91-740253eee5b8",
+          "id": "${business_hours_arn}",
           "text": "ar_Bank_Business_Hours"
         }
       },
@@ -141,7 +141,7 @@
           }
         },
         "Hours": {
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/operating-hours/32686de7-1777-47ab-ac91-740253eee5b8",
+          "id": "${business_hours_arn}",
           "text": "ar_Bank_Business_Hours"
         }
       },
@@ -237,7 +237,7 @@
         },
         "contactFlow": {
           "text": "ar_bank_customer_queue_flow",
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/1ac76edb-391a-4487-83e9-98b886fb66c4"
+          "id": "${customer_queue_flow_arn}"
         },
         "customerOrAgent": true
       },
@@ -255,7 +255,7 @@
         },
         "contactFlow": {
           "text": "ar_bank_agent_whisper_flow",
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/b5e4d1c7-6639-46d4-9f13-023c833cc65c"
+          "id": "${agent_whisper_flow_arn}"
         },
         "customerOrAgent": false
       },
@@ -273,7 +273,7 @@
         },
         "contactFlow": {
           "text": "ar_bank_customer_queue_flow",
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/1ac76edb-391a-4487-83e9-98b886fb66c4"
+          "id": "${customer_queue_flow_arn}"
         },
         "customerOrAgent": true
       },
@@ -297,7 +297,7 @@
         },
         "contactFlow": {
           "text": "ar_bank_agent_whisper_flow",
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/b5e4d1c7-6639-46d4-9f13-023c833cc65c"
+          "id": "${agent_whisper_flow_arn}"
         },
         "customerOrAgent": false
       },
@@ -348,7 +348,7 @@
         },
         "contactFlow": {
           "text": "ar_bank_customer_queue_flow",
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/1ac76edb-391a-4487-83e9-98b886fb66c4"
+          "id": "${customer_queue_flow_arn}"
         },
         "customerOrAgent": true
       },
@@ -366,7 +366,7 @@
         },
         "contactFlow": {
           "text": "ar_bank_agent_whisper_flow",
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/b5e4d1c7-6639-46d4-9f13-023c833cc65c"
+          "id": "${agent_whisper_flow_arn}"
         },
         "customerOrAgent": false
       },
@@ -401,7 +401,7 @@
           }
         },
         "Hours": {
-          "id": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/operating-hours/32686de7-1777-47ab-ac91-740253eee5b8",
+          "id": "${business_hours_arn}",
           "text": "ar_Bank_Business_Hours"
         }
       },
@@ -695,7 +695,7 @@
     },
     {
       "Parameters": {
-        "HoursOfOperationId": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/operating-hours/32686de7-1777-47ab-ac91-740253eee5b8"
+        "HoursOfOperationId": "${business_hours_arn}"
       },
       "Identifier": "e2f8f0a2-fdba-47fc-a12f-251aad755ac9",
       "Type": "CheckHoursOfOperation",
@@ -731,7 +731,7 @@
     },
     {
       "Parameters": {
-        "HoursOfOperationId": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/operating-hours/32686de7-1777-47ab-ac91-740253eee5b8"
+        "HoursOfOperationId": "${business_hours_arn}"
       },
       "Identifier": "2b3f624d-ce84-49eb-ba86-4465cac650c4",
       "Type": "CheckHoursOfOperation",
@@ -949,7 +949,7 @@
     {
       "Parameters": {
         "EventHooks": {
-          "CustomerQueue": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/1ac76edb-391a-4487-83e9-98b886fb66c4"
+          "CustomerQueue": "${customer_queue_flow_arn}"
         }
       },
       "Identifier": "363b48aa-673a-4a7b-a2a2-75e7a648bcf7",
@@ -967,7 +967,7 @@
     {
       "Parameters": {
         "EventHooks": {
-          "AgentWhisper": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/b5e4d1c7-6639-46d4-9f13-023c833cc65c"
+          "AgentWhisper": "${agent_whisper_flow_arn}"
         },
         "EventHooksConfiguration": {
           "AgentWhisper": {
@@ -990,7 +990,7 @@
     {
       "Parameters": {
         "EventHooks": {
-          "CustomerQueue": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/1ac76edb-391a-4487-83e9-98b886fb66c4"
+          "CustomerQueue": "${customer_queue_flow_arn}"
         }
       },
       "Identifier": "847c8346-1d78-46a2-86fd-482e79578713",
@@ -1026,7 +1026,7 @@
     {
       "Parameters": {
         "EventHooks": {
-          "AgentWhisper": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/b5e4d1c7-6639-46d4-9f13-023c833cc65c"
+          "AgentWhisper": "${agent_whisper_flow_arn}"
         },
         "EventHooksConfiguration": {
           "AgentWhisper": {
@@ -1128,7 +1128,7 @@
     {
       "Parameters": {
         "EventHooks": {
-          "CustomerQueue": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/1ac76edb-391a-4487-83e9-98b886fb66c4"
+          "CustomerQueue": "${customer_queue_flow_arn}"
         }
       },
       "Identifier": "e4cf7c10-1ad2-44f0-9c81-82f4c260ed56",
@@ -1146,7 +1146,7 @@
     {
       "Parameters": {
         "EventHooks": {
-          "AgentWhisper": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/contact-flow/b5e4d1c7-6639-46d4-9f13-023c833cc65c"
+          "AgentWhisper": "${agent_whisper_flow_arn}"
         },
         "EventHooksConfiguration": {
           "AgentWhisper": {
@@ -1223,7 +1223,7 @@
     },
     {
       "Parameters": {
-        "HoursOfOperationId": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/operating-hours/32686de7-1777-47ab-ac91-740253eee5b8"
+        "HoursOfOperationId": "${business_hours_arn}"
       },
       "Identifier": "53b09523-acee-4976-b522-904a49257c39",
       "Type": "CheckHoursOfOperation",
@@ -1276,7 +1276,7 @@
     },
     {
       "Parameters": {
-        "QueueId": "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/queue/3574601b-cffb-41db-8775-e84288dd8e82"
+        "QueueId": "${fraud_queue_arn}"
       },
       "Identifier": "735f5cc0-dd8c-4bf5-86cd-5a82593bdc38",
       "Type": "UpdateContactTargetQueue",

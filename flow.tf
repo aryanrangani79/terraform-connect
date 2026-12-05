@@ -6,8 +6,11 @@ resource "aws_connect_contact_flow" "demo_with_tf" {
   content = templatefile(
     "${path.module}/ar_practice.json.tftpl",
     {
-      cards_queue_arn = data.aws_connect_queue.cards_queues.arn
-      fraud_queue_arn = data.aws_connect_queue.fraud_queues.arn
+      cards_queue_arn         = data.aws_connect_queue.cards_queues.arn
+      fraud_queue_arn         = data.aws_connect_queue.fraud_queues.arn
+      customer_queue_flow_arn = data.aws_connect_contact_flow.bank_customer_queue.arn
+      agent_whisper_flow_arn  = data.aws_connect_contact_flow.bank_agent_whisper.arn
+      business_hours_arn      = data.aws_connect_hours_of_operation.bank_business_hours.arn
     }
   )
   tags = {
