@@ -120,7 +120,7 @@ resource "aws_cloudformation_stack" "lex_connect_integration" {
           BotAliasLocaleSettings = [
             {
               LocaleId = "en_US"
-              BotAliasLocaleSettings = {
+              BotAliasLocaleSetting = {
                 Enabled = true
               }
             }
