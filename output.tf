@@ -41,3 +41,23 @@ output "bank_security_profile_id" {
 output "bank_quick_connect_ids" {
   value = module.amazon_connect.quick_connect_ids
 }
+
+output "bank_queue_settings" {
+  value = {
+    cards = {
+      managed      = "existing (read-only)"
+      max_contacts = data.aws_connect_queue.cards_queues.max_contacts
+      hours_id     = data.aws_connect_queue.cards_queues.hours_of_operation_id
+    }
+    fraud = {
+      managed      = "existing (read-only)"
+      max_contacts = data.aws_connect_queue.fraud_queues.max_contacts
+      hours_id     = data.aws_connect_queue.fraud_queues.hours_of_operation_id
+    }
+    general = {
+      managed      = "terraform"
+      max_contacts = aws_connect_queue.general.max_contacts
+      hours_id     = aws_connect_queue.general.hours_of_operation_id
+    }
+  }
+}
