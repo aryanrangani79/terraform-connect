@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StateBucketList",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::aryan-connect-tfstate-2026",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "ar-connect/*"
+        }
+      }
+    },
+    {
+      "Sid": "StateObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::aryan-connect-tfstate-2026/ar-connect/*"
+    },
+    {
+      "Sid": "ConnectListInstances",
+      "Effect": "Allow",
+      "Action": "connect:ListInstances",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ConnectReadSharedInstance",
+      "Effect": "Allow",
+      "Action": [
+        "connect:DescribeInstance",
+        "connect:ListQueues",
+        "connect:DescribeQueue",
+        "connect:ListRoutingProfiles",
+        "connect:DescribeRoutingProfile",
+        "connect:ListContactFlows",
+        "connect:DescribeContactFlow",
+        "connect:ListHoursOfOperations",
+        "connect:DescribeHoursOfOperation",
+        "connect:ListTagsForResource"
+      ],
+      "Resource": [
+        "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a",
+        "arn:aws:connect:us-east-1:501046919017:instance/10cbce69-375a-4650-b14c-9b53be745e5a/*"
+      ]
+    }
+  ]
+}
