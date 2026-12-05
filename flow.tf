@@ -1,6 +1,6 @@
 resource "aws_connect_contact_flow" "bank_main_ivr" {
   instance_id = data.aws_connect_instance.existing.id
-  name        = "ar_bank_main_ivr_tf"
+  name        = "${var.name_prefix}_main_ivr_tf"
   description = "Bank Card Helpline main IVR (Terraform-managed copy of ar_practice)"
   type        = "CONTACT_FLOW"
   content = templatefile(
@@ -23,7 +23,7 @@ resource "aws_connect_contact_flow" "bank_main_ivr" {
 # Customer verification flow using Lambda
 resource "aws_connect_contact_flow" "customer_verification" {
   instance_id = data.aws_connect_instance.existing.id
-  name        = "ar_customer_verification_tf"
+  name        = "${var.name_prefix}_customer_verification_tf"
   description = "Customer ID verification through Lambda"
   type        = "CONTACT_FLOW"
 

@@ -1,5 +1,5 @@
 locals {
-  monitored_flows = toset(["ar_bank_main_ivr_tf", "ar_customer_verification_tf"])
+  monitored_flows = toset(["${var.name_prefix}_main_ivr_tf", "${var.name_prefix}_customer_verification_tf"])
 }
 
 resource "aws_cloudwatch_metric_alarm" "contact_flow_errors" {
@@ -43,7 +43,7 @@ resource "aws_cloudwatch_metric_alarm" "contact_flow_fatal_errors" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "missed_calls" {
-  alarm_name          = "ar_connect_missed_calls"
+  alarm_name          = "${var.name_prefix}_connect_missed_calls"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   metric_name         = "MissedCalls"

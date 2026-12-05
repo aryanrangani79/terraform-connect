@@ -1,5 +1,5 @@
 resource "aws_secretsmanager_secret" "bank_app_secret" {
-  name       = "ar_bank_connect/application-secret"
+  name       = "${var.name_prefix}_connect/application-secret"
   kms_key_id = aws_kms_key.bank_connect_key.arn
 }
 resource "aws_iam_role_policy" "lambda_read_bank_secret" {

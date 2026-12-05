@@ -52,3 +52,6 @@ plan_review.txt
 # Lambda build output
 build/
 plan_clean.txt
+
+# Environment variable files hold no secrets and are tracked
+!environments/*.tfvars

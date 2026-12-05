@@ -1,6 +1,6 @@
 locals {
-  connect_lambda_name         = "ar_connect_lambda_tf"
-  customer_lookup_lambda_name = "ar_customer_lookup_lambda"
+  connect_lambda_name         = "${var.name_prefix}_connect_lambda_tf"
+  customer_lookup_lambda_name = "${var.name_prefix}_customer_lookup_lambda"
 }
 
 # Shared trust policy: only the Lambda service may assume these roles
@@ -28,7 +28,7 @@ resource "aws_cloudwatch_log_group" "customer_lookup" {
 
 # Role and logging policy: connect stub Lambda
 resource "aws_iam_role" "connect_lambda" {
-  name               = "ar_connect_lambda_tf_role"
+  name               = "${var.name_prefix}_connect_lambda_tf_role"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
 }
 
@@ -50,7 +50,7 @@ resource "aws_iam_role_policy" "connect_lambda_logging" {
 
 # Role and logging policy: customer lookup Lambda
 resource "aws_iam_role" "customer_lookup" {
-  name               = "ar_customer_lookup_lambda_role"
+  name               = "${var.name_prefix}_customer_lookup_lambda_role"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
 }
 

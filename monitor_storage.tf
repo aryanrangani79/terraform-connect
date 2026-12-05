@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "ctr_archive" {
-  bucket = "ar-bank-connect-ctr-archive-${data.aws_caller_identity.current.account_id}"
+  bucket = "${local.name_prefix_dashed}-ctr-archive-${data.aws_caller_identity.current.account_id}"
 }
 
 resource "aws_s3_bucket_public_access_block" "ctr_archive" {
@@ -40,7 +40,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "ctr_archive" {
 }
 
 resource "aws_kinesis_stream" "ctr_stream" {
-  name             = "ar_bank_connect_ctr_stream"
+  name             = "${var.name_prefix}_ctr_stream"
   retention_period = 24
 
   stream_mode_details {

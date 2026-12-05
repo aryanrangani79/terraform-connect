@@ -1,5 +1,5 @@
 resource "aws_iam_role" "lex_role" {
-  name = "ar_connect_lex_role"
+  name = "${var.name_prefix}_lex_role"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -34,7 +34,7 @@ resource "aws_iam_role_policy" "lex_polly_policy" {
 #     policy_arn = "arn:aws:iam::aws:policy/AmazonLexFullAccess"
 # }
 resource "aws_lexv2models_bot" "bank_bot" {
-  name                        = "ar_bank_lex_bot"
+  name                        = "${var.name_prefix}_lex_bot"
   idle_session_ttl_in_seconds = 300
   role_arn                    = aws_iam_role.lex_role.arn
   type                        = "Bot"
@@ -91,7 +91,7 @@ resource "aws_lexv2models_bot_version" "bank_bot_version" {
   ]
 }
 resource "aws_cloudformation_stack" "lex_connect_integration" {
-  name = "ar_bank_lex_connect_integration"
+  name = "${local.name_prefix_dashed}-lex-connect-integration"
   parameters = {
     BotId       = aws_lexv2models_bot.bank_bot.id
     BotVersion  = aws_lexv2models_bot_version.bank_bot_version.bot_version

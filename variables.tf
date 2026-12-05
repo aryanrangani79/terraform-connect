@@ -20,3 +20,8 @@ variable "environment" {
     error_message = "Environment must be default, dev or qa."
   }
 }
+
+locals {
+  # S3 bucket names and CloudFormation stack names do not allow underscores
+  name_prefix_dashed = replace(var.name_prefix, "_", "-")
+}
