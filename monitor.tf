@@ -1,5 +1,5 @@
 locals {
-  monitored_flows = toset(["ar_practice", "ar_customer_verification_tf"])
+  monitored_flows = toset(["ar_bank_main_ivr_tf", "ar_customer_verification_tf"])
 }
 
 resource "aws_cloudwatch_metric_alarm" "contact_flow_errors" {
