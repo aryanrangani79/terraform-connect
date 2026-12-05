@@ -1,41 +1,13 @@
-variable "user_name" {
-  type    = string
-  default = "ar_demo"
+variable "name_prefix" {
+  description = "Prefix for Terraform-created Connect resources"
+  type        = string
+  default     = "ar_bank"
 }
 
 variable "user_password" {
-  type      = string
-  sensitive = true
-}
-
-variable "first_name" {
-  type    = string
-  default = "bank"
-}
-
-variable "last_name" {
-  type    = string
-  default = "agent123"
-}
-
-variable "routing_profile_name" {
-  type    = string
-  default = "ar_bank_routing_demo_profile"
-}
-
-variable "security_profile_name" {
-  type    = string
-  default = "ar_demo_sec"
-}
-
-variable "contact_flow_id" {
-  type    = string
-  default = "a2f384c0-a238-4df0-940e-bb746ac909a4"
-}
-
-variable "quick_connect_name" {
-  type    = string
-  default = "ar_demo_connect_bank"
+  description = "Initial password for the Connect agents (plan-only placeholder until Day 14 work)"
+  type        = string
+  sensitive   = true
 }
 
 variable "environment" {

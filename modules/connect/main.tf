@@ -1,24 +1,29 @@
-# Existing Amazon Connect instance (read-only)
-data "aws_connect_instance" "existing" {
-  instance_id = var.instance_id
+locals {
+  # One entry per support path. Add a path here to add a full set of resources.
+  paths = {
+    cards = {
+      queue_id = var.cards_queue_id
+      flow_id  = var.cards_transfer_flow_id
+    }
+    fraud = {
+      queue_id = var.fraud_queue_id
+      flow_id  = var.fraud_transfer_flow_id
+    }
+  }
 }
 
-
-
-
-
-# Existing bank routing profile (read-only; used by bankagent1)
+# Existing bank routing profile (read-only; used by the console agent bankagent1)
 data "aws_connect_routing_profile" "cards_routing" {
-  instance_id = data.aws_connect_instance.existing.id
+  instance_id = var.instance_id
   name        = "ar_Card_Routing"
 }
 
-# Security Profile
-resource "aws_connect_security_profile" "new_sp_demo" {
-  instance_id = data.aws_connect_instance.existing.id
+# Security profile shared by the bank agents
+resource "aws_connect_security_profile" "bank_agent" {
+  instance_id = var.instance_id
 
-  name        = var.security_profile_name
-  description = "For demo"
+  name        = "${var.name_prefix}_agent_sec_tf"
+  description = "Bank helpline agent permissions"
 
   permissions = [
     "BasicAgentAccess",
@@ -27,14 +32,15 @@ resource "aws_connect_security_profile" "new_sp_demo" {
   ]
 }
 
-# Routing Profile
-resource "aws_connect_routing_profile" "new_routing" {
-  instance_id = data.aws_connect_instance.existing.id
+# One routing profile per support path
+resource "aws_connect_routing_profile" "path" {
+  for_each = local.paths
 
-  name        = var.routing_profile_name
-  description = "For demo only"
+  instance_id = var.instance_id
 
-  default_outbound_queue_id = var.default_outbound_queue_id
+  name                      = "${var.name_prefix}_${each.key}_routing_tf"
+  description               = "Bank ${each.key} support routing"
+  default_outbound_queue_id = each.value.queue_id
 
   media_concurrencies {
     channel     = "VOICE"
@@ -49,26 +55,25 @@ resource "aws_connect_routing_profile" "new_routing" {
     channel  = "VOICE"
     delay    = 0
     priority = 1
-    queue_id = var.fraud_queue_id
+    queue_id = each.value.queue_id
   }
 }
 
-# Connect User
-resource "aws_connect_user" "demo_user" {
-  instance_id = data.aws_connect_instance.existing.id
+# One agent per support path
+resource "aws_connect_user" "agent" {
+  for_each = local.paths
 
-  name     = var.user_name
+  instance_id = var.instance_id
+
+  name     = "${var.name_prefix}_${each.key}_agent_tf"
   password = var.user_password
 
-  routing_profile_id = aws_connect_routing_profile.new_routing.id
-
-  security_profile_ids = [
-    aws_connect_security_profile.new_sp_demo.id
-  ]
+  routing_profile_id   = aws_connect_routing_profile.path[each.key].routing_profile_id
+  security_profile_ids = [aws_connect_security_profile.bank_agent.security_profile_id]
 
   identity_info {
-    first_name = var.first_name
-    last_name  = var.last_name
+    first_name = "Bank"
+    last_name  = "${title(each.key)}Agent"
   }
 
   phone_config {
@@ -77,19 +82,21 @@ resource "aws_connect_user" "demo_user" {
   }
 }
 
-# Quick Connect (Fraud queue + Fraud transfer flow)
-resource "aws_connect_quick_connect" "demo_quick" {
-  instance_id = data.aws_connect_instance.existing.id
+# One quick connect per path (queue plus that path's transfer flow)
+resource "aws_connect_quick_connect" "path" {
+  for_each = local.paths
 
-  name        = var.quick_connect_name
-  description = "Demo for banking only"
+  instance_id = var.instance_id
+
+  name        = "${var.name_prefix}_to_${each.key}_tf"
+  description = "Transfer to bank ${each.key} support"
 
   quick_connect_config {
     quick_connect_type = "QUEUE"
 
     queue_config {
-      queue_id        = var.fraud_queue_id
-      contact_flow_id = var.contact_flow_id
+      queue_id        = each.value.queue_id
+      contact_flow_id = each.value.flow_id
     }
   }
 }
