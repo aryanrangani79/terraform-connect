@@ -7,8 +7,8 @@ resource "aws_lambda_function" "connect_lambda" {
   runtime = "python3.15"
   handler = "lambda_function.lambda_handler"
 
-  filename         = "${path.module}/ar_connect_lambda.zip"
-  source_code_hash = filebase64sha256("${path.module}/ar_connect_lambda.zip")
+  filename         = data.archive_file.connect_lambda.output_path
+  source_code_hash = data.archive_file.connect_lambda.output_base64sha256
 
   timeout     = 3
   memory_size = 128
@@ -46,8 +46,8 @@ resource "aws_lambda_function" "customer_lookup" {
   runtime = "python3.15"
   handler = "lambda_function.lambda_handler"
 
-  filename         = "${path.module}/ar_customer_lookup_lambda.zip"
-  source_code_hash = filebase64sha256("${path.module}/ar_customer_lookup_lambda.zip")
+  filename         = data.archive_file.customer_lookup.output_path
+  source_code_hash = data.archive_file.customer_lookup.output_base64sha256
 
   timeout     = 5
   memory_size = 128

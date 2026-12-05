@@ -48,3 +48,7 @@ gittoken.txt
 # Terraform plan output
 *.plan
 plan_review.txt
+
+# Lambda build output
+build/
+plan_clean.txt
