@@ -1,6 +1,6 @@
 {
   "Version": "2019-10-30",
-  "StartAction": "welcome",
+  "StartAction": "7b1f3c52-9d4e-4a68-8c11-2f5a6e0d9b31",
   "Metadata": {
     "entryPointPosition": {
       "x": 40,
@@ -11,98 +11,139 @@
   },
   "Actions": [
     {
-      "Identifier": "welcome",
-      "Type": "MessageParticipant",
       "Parameters": {
-        "Text": "Welcome to the bank helpline. Please enter your customer ID."
-      },
-      "Transitions": {
-        "NextAction": "input_customer_id"
-      }
-    },
-    {
-      "Identifier": "input_customer_id",
-      "Type": "GetParticipantInput",
-      "Parameters": {
-        "StoreInput": "CustomerId",
-        "InputTimeLimitSeconds": "5",
-        "DTMFInput": {
-          "Enabled": true,
-          "MaxDigits": 5,
-          "Terminator": "#"
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "15",
+        "Text": "Welcome to the bank helpline. Please enter your five digit customer ID followed by the pound key.",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InputTerminationSequence": "#",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "5"
+          }
         }
       },
+      "Identifier": "7b1f3c52-9d4e-4a68-8c11-2f5a6e0d9b31",
+      "Type": "GetParticipantInput",
       "Transitions": {
-        "NextAction": "invoke_customer_lambda",
+        "NextAction": "3a9c7e14-6b82-4f05-a1d3-5c8e2b7f4d60",
         "Errors": [
           {
-            "ErrorType": "InputTimeout",
-            "NextAction": "disconnect"
-          },
-          {
-            "ErrorType": "NoMatchingError",
-            "NextAction": "disconnect"
+            "NextAction": "d8f3a5c1-47b0-4e29-8a6d-1c9b2e0f7a34",
+            "ErrorType": "NoMatchingError"
           }
         ]
       }
     },
     {
-      "Identifier": "invoke_customer_lambda",
-      "Type": "InvokeLambdaFunction",
       "Parameters": {
         "LambdaFunctionARN": "${customer_lambda_arn}",
-        "InvocationTimeLimitSeconds": "8",
+        "InvocationTimeLimitSeconds": "5",
         "InvocationType": "SYNCHRONOUS",
-        "Parameters": {
-          "customer_id": "$.CustomerId"
+        "LambdaInvocationAttributes": {
+          "customer_id": "$.StoredCustomerInput"
+        },
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
         }
       },
+      "Identifier": "3a9c7e14-6b82-4f05-a1d3-5c8e2b7f4d60",
+      "Type": "InvokeLambdaFunction",
       "Transitions": {
-        "NextAction": "verified",
+        "NextAction": "c4e81a97-2d35-4b6f-9e08-7a1b3d5f6c22",
+        "Errors": [
+          {
+            "NextAction": "d8f3a5c1-47b0-4e29-8a6d-1c9b2e0f7a34",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.External.verification_status"
+      },
+      "Identifier": "c4e81a97-2d35-4b6f-9e08-7a1b3d5f6c22",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "5e6a0b3d-8f21-4c97-a4d6-b9c2e7f13a58",
         "Conditions": [
           {
-            "Condition": "Equals",
-            "ConditionValue": "VERIFIED",
-            "NextAction": "verified"
-          },
-          {
-            "Condition": "Equals",
-            "ConditionValue": "NOT_VERIFIED",
-            "NextAction": "not_verified"
+            "NextAction": "91d2b6f8-0c4a-47e3-b5a9-e3f7c1a8d045",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VERIFIED"
+              ]
+            }
           }
         ],
         "Errors": [
           {
-            "ErrorType": "NoMatchingError",
-            "NextAction": "disconnect"
+            "NextAction": "5e6a0b3d-8f21-4c97-a4d6-b9c2e7f13a58",
+            "ErrorType": "NoMatchingCondition"
           }
         ]
       }
     },
     {
-      "Identifier": "verified",
-      "Type": "MessageParticipant",
       "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
         "Text": "Customer verification successful."
       },
-      "Transitions": {
-        "NextAction": "disconnect"
-      }
-    },
-    {
-      "Identifier": "not_verified",
+      "Identifier": "91d2b6f8-0c4a-47e3-b5a9-e3f7c1a8d045",
       "Type": "MessageParticipant",
-      "Parameters": {
-        "Text": "Customer could not be verified."
-      },
       "Transitions": {
-        "NextAction": "disconnect"
+        "NextAction": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+        "Errors": [
+          {
+            "NextAction": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
       }
     },
     {
-      "Identifier": "disconnect",
-      "Type": "DisconnectParticipant",
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We could not verify your customer ID. Please try again later."
+      },
+      "Identifier": "5e6a0b3d-8f21-4c97-a4d6-b9c2e7f13a58",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+        "Errors": [
+          {
+            "NextAction": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry, an error occurred. Please contact us later."
+      },
+      "Identifier": "d8f3a5c1-47b0-4e29-8a6d-1c9b2e0f7a34",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+        "Errors": [
+          {
+            "NextAction": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
       "Parameters": {},
+      "Identifier": "2b7c9e40-a1d6-4538-9f8b-6e4d0a3c5b17",
+      "Type": "DisconnectParticipant",
       "Transitions": {}
     }
   ]

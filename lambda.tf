@@ -52,6 +52,12 @@ resource "aws_lambda_function" "customer_lookup" {
   timeout     = 5
   memory_size = 128
 
+  environment {
+    variables = {
+      CUSTOMER_SECRET_ARN = aws_secretsmanager_secret.bank_app_secret.arn
+    }
+  }
+
   depends_on = [
     aws_iam_role_policy.customer_lookup_logging,
     aws_cloudwatch_log_group.customer_lookup

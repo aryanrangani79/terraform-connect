@@ -1,10 +1,12 @@
 import json
-from lambda_function import lambda_handler
 
-with open("test_event.json") as f:
-    event = json.load(f)
+import lambda_function
 
-result = lambda_handler(event, None)
+# Local test only: replace the Secrets Manager lookup with a fixed list.
+lambda_function.fetch_valid_ids = lambda: {"12345"}
 
-print("Lambda test result:")
-print(json.dumps(result, indent=2))
+for name in ("test_event.json", "test_event_invalid.json"):
+    with open(name) as f:
+        event = json.load(f)
+    result = lambda_function.lambda_handler(event, None)
+    print(name, "->", json.dumps(result))
