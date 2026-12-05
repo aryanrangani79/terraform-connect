@@ -1,0 +1,58 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "6393e996-ab74-4aed-a816-31e83e8a98be",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "830636bc-3e8a-4bcf-b10e-3b7b62a241da": {
+        "position": {
+          "x": 446.4,
+          "y": 49.6
+        }
+      },
+      "6393e996-ab74-4aed-a816-31e83e8a98be": {
+        "position": {
+          "x": 182.4,
+          "y": 47.2
+        },
+        "parameters": {
+          "Messages": []
+        },
+        "audio": []
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "830636bc-3e8a-4bcf-b10e-3b7b62a241da",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "Messages": [
+          {
+            "Text": "Thank you for calling bank card helpline. All our agents are currently on other calls with customers. Please stay on the line. Your call will be answered shortly."
+          }
+        ],
+        "ContinueMessagingDuringInterrupt": "false"
+      },
+      "Identifier": "6393e996-ab74-4aed-a816-31e83e8a98be",
+      "Type": "MessageParticipantIteratively",
+      "Transitions": {
+        "NextAction": "830636bc-3e8a-4bcf-b10e-3b7b62a241da",
+        "Errors": [
+          {
+            "NextAction": "830636bc-3e8a-4bcf-b10e-3b7b62a241da",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -8,8 +8,8 @@ resource "aws_connect_contact_flow" "bank_main_ivr" {
     {
       cards_queue_arn         = data.aws_connect_queue.cards_queues.arn
       fraud_queue_arn         = data.aws_connect_queue.fraud_queues.arn
-      customer_queue_flow_arn = data.aws_connect_contact_flow.bank_customer_queue.arn
-      agent_whisper_flow_arn  = data.aws_connect_contact_flow.bank_agent_whisper.arn
+      customer_queue_flow_arn = aws_connect_contact_flow.customer_queue.arn
+      agent_whisper_flow_arn  = aws_connect_contact_flow.agent_whisper.arn
       business_hours_arn      = data.aws_connect_hours_of_operation.bank_business_hours.arn
     }
   )
@@ -41,4 +41,21 @@ resource "aws_connect_contact_flow" "customer_verification" {
   depends_on = [
     aws_connect_lambda_function_association.customer_lookup_association
   ]
+}
+
+# Day 2: customer queue flow and agent whisper flow, managed as code
+resource "aws_connect_contact_flow" "customer_queue" {
+  instance_id = data.aws_connect_instance.existing.id
+  name        = "${var.name_prefix}_customer_queue_tf"
+  description = "Message played to customers waiting in queue"
+  type        = "CUSTOMER_QUEUE"
+  content     = templatefile("${path.module}/flows/customer_queue.json.tftpl", {})
+}
+
+resource "aws_connect_contact_flow" "agent_whisper" {
+  instance_id = data.aws_connect_instance.existing.id
+  name        = "${var.name_prefix}_agent_whisper_tf"
+  description = "Message played to the agent before the call connects"
+  type        = "AGENT_WHISPER"
+  content     = templatefile("${path.module}/flows/agent_whisper.json.tftpl", {})
 }

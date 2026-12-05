@@ -1,13 +1,5 @@
 # Existing bank flows and hours (read-only; managed outside this repo)
-data "aws_connect_contact_flow" "bank_customer_queue" {
-  instance_id = data.aws_connect_instance.existing.id
-  name        = "ar_bank_customer_queue_flow"
-}
 
-data "aws_connect_contact_flow" "bank_agent_whisper" {
-  instance_id = data.aws_connect_instance.existing.id
-  name        = "ar_bank_agent_whisper_flow"
-}
 
 data "aws_connect_hours_of_operation" "bank_business_hours" {
   instance_id = data.aws_connect_instance.existing.id

@@ -1,0 +1,73 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "95dba435-974a-451a-916a-22e78723b07a",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "6095db77-fd1a-459a-ba1a-e51d100a767f": {
+        "position": {
+          "x": 714.4,
+          "y": 47.2
+        }
+      },
+      "95dba435-974a-451a-916a-22e78723b07a": {
+        "position": {
+          "x": 191.2,
+          "y": 44
+        }
+      },
+      "006c93bc-05ad-4a1d-b03e-0ddb31c5c5b8": {
+        "position": {
+          "x": 448,
+          "y": 40.8
+        }
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "6095db77-fd1a-459a-ba1a-e51d100a767f",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Incoming call for bank card helpline. Please check the customer enquiry and assist the caller."
+      },
+      "Identifier": "95dba435-974a-451a-916a-22e78723b07a",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "6095db77-fd1a-459a-ba1a-e51d100a767f",
+        "Errors": [
+          {
+            "NextAction": "006c93bc-05ad-4a1d-b03e-0ddb31c5c5b8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry, an error occurred. Please try again."
+      },
+      "Identifier": "006c93bc-05ad-4a1d-b03e-0ddb31c5c5b8",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "6095db77-fd1a-459a-ba1a-e51d100a767f",
+        "Errors": [
+          {
+            "NextAction": "6095db77-fd1a-459a-ba1a-e51d100a767f",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}
