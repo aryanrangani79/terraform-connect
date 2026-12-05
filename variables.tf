@@ -38,3 +38,9 @@ variable "user_password" {
     error_message = "user_password must be 8-64 characters with at least one uppercase letter, one lowercase letter and one digit."
   }
 }
+
+variable "enable_ctr_streaming" {
+  description = "Connect contact trace records to this project's Kinesis stream. Changes a setting on the shared instance, so keep false unless approved."
+  type        = bool
+  default     = false
+}
