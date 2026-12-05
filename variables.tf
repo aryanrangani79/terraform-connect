@@ -4,11 +4,6 @@ variable "name_prefix" {
   default     = "ar_bank"
 }
 
-variable "user_password" {
-  description = "Initial password for the Connect agents (plan-only placeholder until Day 14 work)"
-  type        = string
-  sensitive   = true
-}
 
 variable "environment" {
   description = "Deployment environment"
@@ -24,4 +19,22 @@ variable "environment" {
 locals {
   # S3 bucket names and CloudFormation stack names do not allow underscores
   name_prefix_dashed = replace(var.name_prefix, "_", "-")
+}
+
+variable "user_password" {
+  description = "Initial password for the Connect agents. Supply through TF_VAR_user_password, never in a file."
+  type        = string
+  sensitive   = true
+  nullable    = false
+
+  validation {
+    condition = (
+      length(var.user_password) >= 8 &&
+      length(var.user_password) <= 64 &&
+      can(regex("[A-Z]", var.user_password)) &&
+      can(regex("[a-z]", var.user_password)) &&
+      can(regex("[0-9]", var.user_password))
+    )
+    error_message = "user_password must be 8-64 characters with at least one uppercase letter, one lowercase letter and one digit."
+  }
 }

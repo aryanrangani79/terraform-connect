@@ -80,6 +80,10 @@ resource "aws_connect_user" "agent" {
     after_contact_work_time_limit = 0
     phone_type                    = "SOFT_PHONE"
   }
+
+  lifecycle {
+    ignore_changes = [password]
+  }
 }
 
 # One quick connect per path (queue plus that path's transfer flow)
