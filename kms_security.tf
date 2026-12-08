@@ -29,7 +29,7 @@ data "aws_iam_policy_document" "bank_connect_key" {
 resource "aws_kms_key" "bank_connect_key" {
   description             = "${var.name_prefix} Connect encryption key"
   enable_key_rotation     = true
-  deletion_window_in_days = 30
+  deletion_window_in_days = 7
   policy                  = data.aws_iam_policy_document.bank_connect_key.json
 }
 
